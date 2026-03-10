@@ -98,9 +98,6 @@ if __name__ == "__main__":
     asyncio.run(init_database())
     
     # Run the Flask app with gunicorn-compatible settings
-    import multiprocessing
-    workers = multiprocessing.cpu_count() * 2 + 1
-    port = int(os.getenv("PORT", "3000"))
-    command = ["gunicorn", "--bind", f"0.0.0.0:{port}", "--workers", str(workers), "--worker-class", "sync", "--timeout", "120", "app:app"]
+    command = ["gunicorn", "--bind", f"0.0.0.0:{os.getenv('PORT', '3000')}", "--workers", "1", "--worker-class", "sync", "--timeout", "120", "--worker-tmp-dir=/tmp", "app:app"]
     import subprocess
     subprocess.run(command)
